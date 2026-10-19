@@ -91,8 +91,9 @@ or when the work fits none of the playbooks.
 - **`/show-me`**: a visual explanation: diagrams, code sketches, or a focused
   HTML page.
 - **`/wait-what`**: re-pitch a message that didn't land, in plain words.
-- **`/teach`** and **`/drill`**: learn a concept over several sessions, or
-  reason through an idea with concrete examples.
+- **`/learn`**: contact-first learning of an area or one confusion, with
+  gated progress.
+- **`/teach`**: a multi-session retention workspace.
 
 **Other standalone skills**
 
