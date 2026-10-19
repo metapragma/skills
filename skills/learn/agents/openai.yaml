@@ -1,0 +1,5 @@
+interface:
+  display_name: "Learn"
+  short_description: "Learn an area or one confusion, contact first"
+policy:
+  allow_implicit_invocation: true
