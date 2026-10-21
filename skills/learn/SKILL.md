@@ -35,7 +35,7 @@ Done when the artifact has a name and a due date, or the decline is recorded.
 
 ## Step 2: Contact
 
-1. Write the smallest example that exercises the core mechanism and nothing else. For a real system, run it against the real system. A prediction may name a one-line variant of the example.
+1. Place the construct in one real system in a sentence, as a scenario (a handler fanning out to partner APIs under a deadline) rather than a mechanism, so the prediction serves more than the artifact. Then write the smallest example that exercises the core mechanism and nothing else. For a real system, run it against the real system. A prediction may name a one-line variant of the example.
 2. Before running, the person writes four to six predictions (focused mode: one). Each carries a claim, a because (one line), a confidence from 1 to 5, and a target: the mechanism or silent failure mode it probes, drawn from the ladder's first open stage. A prediction's benefit lands only on what it predicted, so aim each one at something the ladder needs.
 3. True zero, when the person cannot form a prediction: show one clean worked example first, then predict on a variant.
 4. Run. Record every result in the log ([`LOG-FORMAT.md`](LOG-FORMAT.md)).

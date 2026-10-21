@@ -12,6 +12,13 @@ The epistemic questions (smallest example, counterexample, prediction, surprise)
 
 ## Tier two
 
+### Scenarios
+
+- In which systems does this carry business load, what does it do in each, and what breaks there without it? [all] List the common uses: five or six is the usual count, fewer when the thing genuinely has fewer, more when it is genuinely used in more (a request handler fanning out to partner APIs under a deadline; a worker pool draining a job queue; a pipeline stage feeding the next; a nightly batch computing ledger balances in parallel).
+- Which of those scenarios wants this construct as is, and which is really a job for its nearest alternative? [all; answered once the miss is instructed]
+
+The scenarios lens applies to the topic and to every frontier term at mechanism level; interface-level terms keep their one sentence.
+
 ### Design space
 
 Constraints:
