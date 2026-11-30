@@ -25,6 +25,7 @@ The moves behind the steps in [`SKILL.md`](SKILL.md), each with why it is there.
 
   The first and third are the tempting ones; naming makes the choice visible. `judgment`, with support from case comparison (Alfieri, Nokes-Malach & Schunn 2013).
 - **Genesis as debrief.** After the instruction, two or three sentences: the problem situation, the naive attempt, the obstacle it hit, the move it forced. It follows the worked example because history after instruction beats history as an opener. `finding` (van Gulik-Gulikers 2005; Glaubitz 2010).
+- **Rejected: withholding the answer.** Socratic tutoring answers a miss with narrower questions and explains only after several failures. Those questions scaffold the attempt, which adds nothing; the gain is in the instruction after it. Explain on the first miss. `finding`: productive failure (Sinha & Kapur 2021).
 
 ## Orient
 
@@ -32,7 +33,7 @@ The moves behind the steps in [`SKILL.md`](SKILL.md), each with why it is there.
 - **Interface before mechanism.** A term stays at one sentence until a failed prediction names it; rules in [`FRONTIER-FORMAT.md`](FRONTIER-FORMAT.md). Introduce a term through the running case at first use and keep one name for it. The person using a term is weak evidence that they hold it. `judgment`, with elaborative interrogation weaker at low prior knowledge (Dunlosky et al. 2013).
 - **Analogy pairs.** Two analogies, compared with each other, each with its break point written down. Map the roles and relationships, say how the mapping explains the real case, then say where it stops. Prefer a familiar situation that needs no second unfamiliar subject; a coherent analogy is a bridge, and the evidence lives in the subject itself. `finding`: analogical encoding (Alfieri, Nokes-Malach & Schunn 2013).
 - **Inversion.** Flip one design choice, derive what breaks, and read the rationale off the breakage. Run it once the alternatives lens is reached. `judgment`.
-- **Interleave confusables only.** Mix practice only across pairs inside the topic that get confused with each other; everything else stays blocked. `finding`: interleaving moderators (Brunmair & Richter 2019).
+- **Interleave confusables only.** Mix practice only across pairs inside the topic that get confused with each other; everything else stays blocked. Unannounced in-session retests of unrelated subtopics stay out: they give no discrimination to learn, and a gap of minutes is not spacing, which the return schedule supplies. `finding`: interleaving moderators (Brunmair & Richter 2019).
 
 ## Return
 

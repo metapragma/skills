@@ -10,18 +10,28 @@ The loop is contact first: predict, run, miss, instruct on the miss, orient as d
 
 With a working directory, the loop writes `learn/LOG.md`, `learn/FRONTIER.md`, one `PROGRESS.md` per topic (beside `MISSION.md` in a teach workspace) and a `MAP.md` at the root; each format is linked from the step that writes it. Without a directory, the same shapes live in the reply.
 
-Own the sequencing; the person controls pace, depth and redirection. Infer scope from their wording. Explain by default, and ask only when the answer changes what happens next. Use this file's structure to plan rather than as a script to announce: headings and sentences in the reply name the subject (the channel, the miss, the limiter), while the step, round, mode, budget and response names stay in the log and `PROGRESS.md`; the reply says what changed in the person's model, in plain words. Register for technical explanation: Simplified Technical English in the project's domain vocabulary, the register [`skills/wait-what/SKILL.md`](../wait-what/SKILL.md) asks for.
+Own the sequencing; the person controls pace, depth and redirection. Infer scope from their wording. Explain by default, and ask only when the answer changes what happens next. Use this file's structure to plan rather than as a script to announce: headings and sentences in the reply name the subject (the channel, the miss, the limiter), while the step, round, mode, budget and response names stay in the log and `PROGRESS.md`; the reply says what changed in the person's model, in plain words. Register for technical explanation: Simplified Technical English in the project's domain vocabulary, the register [`skills/wait-what/SKILL.md`](../wait-what/SKILL.md) asks for. A reply that asks for predictions or a gate answer ends on the ask: no hints, sample answers or teaching after it.
 
 ## Session rituals
 
 - **Start.** A three-line map delta since the last session. Then the due retests: flagged high-confidence misses first, then scheduled stage retests. Then new work. A first session has only new work.
 - **End.** States updated in `PROGRESS.md`. A three-line delta: which stage moved, which retest is scheduled and when, artifact status. Return plan written.
 
+## Controls
+
+The person can say these at any time:
+
+- **show progress**: render the ladder from `PROGRESS.md`, one row per stage with its state and next retest.
+- **just tell me**: skip the prediction for the current item and give the worked explanation. The log row's result is `not run`.
+- **harder** or **easier**: move the next prediction's target to the next or the previous open stage.
+- **save state**: without a working directory, emit one block with the ladder, the flagged retests and the mechanism-level frontier rows, in the shapes of [`STAGES-FORMAT.md`](STAGES-FORMAT.md), [`LOG-FORMAT.md`](LOG-FORMAT.md) and [`FRONTIER-FORMAT.md`](FRONTIER-FORMAT.md).
+- **resume from:** followed by a saved block: restore it and start with the session-start ritual.
+
 ## Step 0: Gate
 
 1. Mode: full or focused, inferred from the request where the wording allows.
 2. Purpose and fidelity: ask the headings of [`skills/teach/MISSION-FORMAT.md`](../teach/MISSION-FORMAT.md) as questions; fidelity is what its success list has to reach. Write `MISSION.md` only when a teach workspace exists or the person says the work is multi-session; one purpose file per workspace.
-3. Domain level: ask for one thing the person can already do in this domain. That answer is the level; ability in other domains stays outside it.
+3. Domain level: ask for one thing the person can already do in this domain. That answer is the level; ability in other domains stays outside it. The first contact refines it (step 2).
 4. Depth budget, from the purpose: build, debug, review or interview. It selects which tier-two questions in [`LENSES.md`](LENSES.md) are reachable.
 5. Stage ladder, full mode: per [`STAGES-FORMAT.md`](STAGES-FORMAT.md), four to six stages with a gate type and criterion each, ending at the purpose's fidelity. The ladder defines done before anything starts.
 
@@ -36,7 +46,7 @@ Done when the artifact has a name and a due date, or the decline is recorded.
 ## Step 2: Contact
 
 1. Place the construct in one real system in a sentence, as a scenario (a handler fanning out to partner APIs under a deadline) rather than a mechanism, so the prediction serves more than the artifact. Then write the smallest example that exercises the core mechanism and nothing else. For a real system, run it against the real system. A prediction may name a one-line variant of the example.
-2. Before running, the person writes four to six predictions (focused mode: one). Each carries a claim, a because (one line), a confidence from 1 to 5, and a target: the mechanism or silent failure mode it probes, drawn from the ladder's first open stage. A prediction's benefit lands only on what it predicted, so aim each one at something the ladder needs.
+2. Before running, the person writes four to six predictions (focused mode: one). Each carries a claim, a because (one line), a confidence from 1 to 5, and a target: the mechanism or silent failure mode it probes, drawn from the ladder's first open stage. A prediction's benefit lands only on what it predicted, so aim each one at something the ladder needs. On a topic's first contact in full mode, spread the targets across the first two or three stages so the predictions also place the person: a stage whose predictions all pass at confidence 4 or 5 is marked passed, never retained.
 3. True zero, when the person cannot form a prediction: show one clean worked example first, then predict on a variant.
 4. Run. Record every result in the log ([`LOG-FORMAT.md`](LOG-FORMAT.md)).
 

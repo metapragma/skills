@@ -68,16 +68,16 @@ The bold step labels below are annotations for reading this file. The reply to t
 
 **Step 1.** Artifact: the token-bucket limiter, due in three days. The person's interest bursts run about two evenings, so the first cut is the bucket and one handler.
 
-**Step 2.** Smallest example: one unbuffered channel, one goroutine that sends, main that receives after a one-second sleep, with a timestamp printed on each side. Predictions, written before running:
+**Step 2.** Smallest example: one unbuffered channel, one goroutine that sends, main that receives after a one-second sleep, with a timestamp printed on each side. The reply shows the example and asks for predictions, and ends there. Predictions, written before running:
 
 | id | claim | because | confidence | target |
 |---|---|---|---|---|
 | P1 | the send completes immediately | a channel is a queue | 4 | rendezvous semantics (stage 1) |
 | P2 | main receives the value after its sleep | the value waited in the channel | 3 | buffering (stage 1) |
-| P3 | the program exits cleanly | main returning ends every goroutine | 2 | goroutine lifetime (stage 1) |
+| P3 | the program exits cleanly | main returning ends every goroutine | 2 | goroutine lifetime and leaks (stage 2) |
 | P4 | with a buffer of one, the send returns before the receive | buffer space lets the sender continue | 3 | buffering (stage 1), on a one-line variant |
 
-Run, then the buffered variant. P1 fails: the send's timestamp lands a second late, after the receive. P2 passes with a because that P1 just refuted, and the result cell says so. P3 and P4 pass.
+Run, then the buffered variant. P1 fails: the send's timestamp lands a second late, after the receive. P2 passes with a because that P1 just refuted, and the result cell says so. P3 and P4 pass. As placement, stage 1 had a miss and stage 2's one pass was at confidence 2, so neither starts as passed.
 
 **Step 3, on P1.** Worked explanation, shown clean: the rendezvous first (sender and receiver each park until the other arrives, then the value crosses), then the same program with a buffer of one (the send returns at once, the receive still waits), then the nil-channel case (both sides park forever). Response, named before anything else about the miss: lemma-incorporation. The guilty lemma "a channel is a queue" becomes "a send completes when a receiver takes the value or buffer space exists; a channel is a rendezvous that may carry a buffer". Genesis, as debrief: servers holding tens of thousands of idle connections made one OS thread per connection too costly in memory and switch time; the forced move was cheap user-space threads multiplexed by a runtime scheduler, with blocking-looking I/O parked on a netpoller. Conceptualize prompt, "what is your P1 an instance of", leads the person to "assuming a decoupling the design left out on purpose". Frontier: "blocking and wakeup" promoted to mechanism, promoted by P1; "epoll", "OS thread cost" and "GC" stay at interface. The rendezvous is sequential, so it gets a two-lane trace.
 
