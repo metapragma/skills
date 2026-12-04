@@ -41,7 +41,9 @@ Done when mode, purpose, level, budget and ladder are recorded.
 
 Name one shippable thing that cannot be built without the concept, sized to one interest burst: ask how long the person's bursts run and size to that. A decline is allowed and goes in the log's artifact line with the reason, since the artifact is the main predictor of return.
 
-Done when the artifact has a name and a due date, or the decline is recorded.
+Then show the whole roadmap before the first contact: every stage of the ladder in plain words with what passing it looks like, where the artifact lands, and the return schedule. Say that the first predictions can place the person past early stages, and that a miss can add a prerequisite. When the ladder changes, show the new one.
+
+Done when the artifact has a name and a due date, or the decline is recorded, and the person has seen the roadmap.
 
 ## Step 2: Contact
 

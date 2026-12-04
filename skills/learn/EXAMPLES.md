@@ -66,7 +66,7 @@ The bold step labels below are annotations for reading this file. The reply to t
 4. Ships the limiter under load. Artifact.
 5. Can explain the trade-offs against one alternative runtime model from memory. Gate 5, five sentences.
 
-**Step 1.** Artifact: the token-bucket limiter, due in three days. The person's interest bursts run about two evenings, so the first cut is the bucket and one handler.
+**Step 1.** Artifact: the token-bucket limiter, due in three days. The person's interest bursts run about two evenings, so the first cut is the bucket and one handler. The reply then shows the five stages in plain words, the limiter as stage 4, and the two-days-then-a-week retest schedule, before the first snippet.
 
 **Step 2.** Smallest example: one unbuffered channel, one goroutine that sends, main that receives after a one-second sleep, with a timestamp printed on each side. The reply shows the example and asks for predictions, and ends there. Predictions, written before running:
 
