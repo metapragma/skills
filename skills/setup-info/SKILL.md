@@ -99,6 +99,9 @@ or when the work fits none of the playbooks.
 
 - **`/research`**: a background investigation against primary sources that
   leaves a cited Markdown file.
+- **`/sharpen`**: make a task deeper, not bigger, then rewrite the prompt.
+- **`/reframe`**: learn the expert words for what you are building, then
+  rewrite your description with them.
 - **`/to-questionnaire`**: a questionnaire for someone else when the missing
   answer lives in their head.
 - **`/wizard`**: an interactive script for steps only a human can perform.

@@ -32,6 +32,8 @@
     "wait-what": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/productivity/wait-what", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "forked" },
     "wayfinder": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/engineering/wayfinder", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "forked" },
     "wizard": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/engineering/wizard", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "tracked" },
-    "writing-for-agents": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/productivity/writing-for-agents", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "tracked" }
+    "writing-for-agents": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/productivity/writing-for-agents", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "tracked" },
+    "sharpen": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/sharpen", "ref": "main", "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab", "mode": "forked" },
+    "reframe": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/reframe", "ref": "main", "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab", "mode": "forked" }
   }
 }
