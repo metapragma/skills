@@ -6,12 +6,12 @@ When two or more fixes that share one premise have failed the same gate, suspect
 
 **Pattern:**
 - **Write the premise down.** The premise is the one sentence that every failed fix assumed.
-- **Take a census before the next fix.** Count the imbalance per actor. The census shows which actors hold the imbalance, not how large it is. Write the census as a rerunnable script per [Build the Lever](build-the-lever.md).
-- **Read the skew.** If the same few actors hold most of the imbalance on every run, something assigns them that role. Find what assigns the role. That assignment is the next "why" per [Fix Root Causes](fix-root-causes.md).
-- **Remove the asymmetry instead of compensating for it**, per the [Laziness Protocol](laziness-protocol.md). Rotate the role between actors, randomize the assignment, or move the role, so that no actor holds it on every run. A return path, a shared pool, a batched hand-off, or a periodic rebalance leaves the assignment in place and adds work on every run.
+- **Test it before the next fix.** Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are. Write the test as a rerunnable script per [Build the Lever](build-the-lever.md).
+- **Read what the premise did not predict.** If the evidence contradicts the premise, look for what the failures share. If one part lands on the losing side on every run, something puts it there. Find what puts it there. That is the next "why" per [Fix Root Causes](fix-root-causes.md).
+- **Remove the asymmetry instead of compensating for it**, per the [Laziness Protocol](laziness-protocol.md). Change what puts the part on the losing side. A mechanism that cleans up after it, such as a return path, a shared pool, or a periodic rebalance, leaves the cause in place and adds work on every run.
 
 **Stop:**
-- Do not start the next fix before the premise is written down and the census exists.
-- If the census is even across actors, the premise is not the cause. Look for the cause elsewhere and keep the census as evidence.
+- Do not start the next fix before the premise is written down and tested.
+- If the evidence supports the premise, the premise is not the cause. Look for the cause elsewhere and keep the test as evidence.
 
 This principle is distinct from [Redesign from First Principles](redesign-from-first-principles.md), which rebuilds a design around a new requirement. It questions a fact the current design assumes.

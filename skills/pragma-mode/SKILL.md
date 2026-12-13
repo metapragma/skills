@@ -116,7 +116,7 @@ Read a principle's file before you apply it.
 - [laziness-protocol](principles/laziness-protocol.md). Sizing a diff, or tempted to add layers or thread a new signal. Prefer deletion and the smallest change that solves the problem.
 - [foundational-thinking](principles/foundational-thinking.md). Before writing logic: core types, scaffold-versus-feature order, what concurrent actors share.
 - [redesign-from-first-principles](principles/redesign-from-first-principles.md). Integrating a new requirement. Redesign as if it had been there from the start.
-- [attack-the-premise](principles/attack-the-premise.md). Two or more fixes that share one premise failed the same check. Question the premise before the next fix.
+- [attack-the-premise](principles/attack-the-premise.md). Two or more fixes that share one premise failed the same check. Write the premise down and test it before the next fix.
 - [subtract-before-you-add](principles/subtract-before-you-add.md). Sequencing an addition, refactor, or rewrite. Remove dead weight first.
 - [minimize-reader-load](principles/minimize-reader-load.md). Code that is hard to trace. Count layers and hidden state; collapse one-caller wrappers.
 - [outcome-oriented-execution](principles/outcome-oriented-execution.md). A planned migration with declared phase boundaries. Converge on the target instead of keeping throwaway compatibility.
@@ -136,10 +136,10 @@ Read a principle's file before you apply it.
 **Verification**
 
 - [prove-it-works](principles/prove-it-works.md). Before declaring done. Check the real artifact, not a proxy.
-- [fix-root-causes](principles/fix-root-causes.md). Debugging. Reproduce first and ask why until you reach the cause.
+- [fix-root-causes](principles/fix-root-causes.md). Debugging. Trace the symptom to the first wrong decision. A guard is a fix only when the state it handles is legitimate.
 - [sequence-verifiable-units](principles/sequence-verifiable-units.md). Multi-step work and commit order. Each unit ends in a check before the next starts.
-- [test-behavior-not-implementation](principles/test-behavior-not-implementation.md). Writing, changing, or keeping a test. It must fail if every imported function returned `undefined`.
-- [explain-the-number](principles/explain-the-number.md). Before trusting or reporting a measured number. Find its limiter and rule out what else it measured.
+- [test-behavior-not-implementation](principles/test-behavior-not-implementation.md). Writing, changing, or keeping a test. It must fail when the behavior breaks and pass when only the internals change.
+- [explain-the-number](principles/explain-the-number.md). Before measuring, and before trusting or reporting a measured number. Find its limiter and rule out what else it measured.
 
 **Delegation and meta**
 
