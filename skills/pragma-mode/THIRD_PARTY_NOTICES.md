@@ -51,3 +51,6 @@ planning skills.
   says when a judge shares the candidates' model family.
 - Reply rules drop pstack's punctuation bans and defer prose style to the
   user's and project's own instructions.
+
+The intent refinement reference draws on [Reframe and Sharpen](https://github.com/cursor/plugins/tree/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills)
+from pstack (MIT).

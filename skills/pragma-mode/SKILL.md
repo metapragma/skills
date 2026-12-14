@@ -1,7 +1,6 @@
 ---
 name: pragma-mode
-description: Run a task through a matched playbook, with house rules and engineering principles applied at every step.
-disable-model-invocation: true
+description: Select and run a playbook for substantial engineering work such as feature implementation, multi-step debugging, refactoring, and migrations. Skip simple questions, exploratory discussion, and mechanical edits unless explicitly invoked.
 license: MIT
 metadata:
   source: "https://github.com/cursor/plugins/tree/d73344bee8cf22e53b9d5f4cf5749d38ba38c174/pstack/skills/poteto-mode"
@@ -14,6 +13,10 @@ the house rules and principles below.
 
 ## Start
 
+Before matching a new task, [refine intent](references/intent-refinement.md)
+if the request is complex, uses unfamiliar concepts, or mixes a goal with
+possible solutions. Skip this for straightforward requests and routine follow-ups.
+
 1. **Match.** Pick one route from the table below. "New task" from the user
    means match again instead of continuing the previous playbook.
 2. **Copy the steps.** Open the playbook and copy its numbered steps, word for
@@ -21,8 +24,8 @@ the house rules and principles below.
    not to do stays in the list as `skip: <reason>`.
 3. **Run the steps.** A step that names a skill means: read that skill's
    `SKILL.md` at the given path, relative to the playbook file, and follow it
-   for that step. The user invoked this mode, which covers reading and running
-   every skill a step names.
+   for that step. Selecting a playbook grants no additional permissions.
+   Keep each step within the user's request and existing approval rules.
 4. **Reply** with the content the playbook's **Reply** line names, written per
    [Writing the reply](#writing-the-reply).
 
@@ -60,12 +63,19 @@ reply covers each item its **Reply** line names.
   that scope proceed. Commits, pushes, pull requests, tracker writes, messages,
   deployments, and any irreversible action wait for the user's explicit
   go-ahead in this conversation. A playbook step never grants it.
-- **Facts before questions.** Before you ask the user something, decide whether
-  running something could answer it: behavior, output, timing, layout, or
-  whether a check tells two options apart. If so, run it, using the
-  [prototype](../prototype/SKILL.md) skill when the answer needs a sketch. Ask
-  only about product or preference calls that no experiment can settle, and
-  give options with your recommendation.
+- **Facts before questions.** Check prior decisions and relevant sources.
+  Run authorized checks that can settle the question. Use
+  [prototype](../prototype/SKILL.md) when a sketch can resolve it.
+  Choose a safe, reversible default for routine details within scope.
+  Ask only for required approval, information you cannot obtain, or a
+  consequential choice only the user can make. Explain what depends on
+  the answer and recommend a course of action.
+- **Finish the requested work.** Before replying, ask what you would do
+  next if the user said “keep going.” Do it now if it is authorized,
+  within scope, and materially advances the goal. Run available checks
+  yourself. Stop when the objective is met or no useful work can proceed
+  without resolving a blocker, obtaining approval, or hearing from the user.
+  If blocked, state what remains and the smallest input needed to continue.
 - **Data shape first.** Before writing logic, name the data shape and the
   structure that organizes it, per [model-the-domain](principles/model-the-domain.md).
 - **Proof on the real artifact.** Verify through the
