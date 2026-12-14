@@ -15,6 +15,7 @@ Own the sequencing; the person controls pace, depth and redirection. Infer scope
 ## Session rituals
 
 - **Start.** A three-line map delta since the last session. Then the due retests: flagged high-confidence misses first, then scheduled stage retests. Then new work. A first session has only new work.
+- **Mid-session.** Now and then between items, one unannounced recall question on an earlier passed stage or on another topic in `MAP.md`. A short answer, no prediction table. A miss sets the retest flag on that stage; a hit changes no state, since only a parallel gate after the spacing gap makes a stage retained.
 - **End.** States updated in `PROGRESS.md`. A three-line delta: which stage moved, which retest is scheduled and when, artifact status. Return plan written.
 
 ## Controls
@@ -22,7 +23,7 @@ Own the sequencing; the person controls pace, depth and redirection. Infer scope
 The person can say these at any time:
 
 - **show progress**: render the ladder from `PROGRESS.md`, one row per stage with its state and next retest.
-- **just tell me**: skip the prediction for the current item and give the worked explanation. The log row's result is `not run`.
+- **just tell me**: end a hold-back (step 3) and give the worked explanation, but only after the person has answered at least one narrowing question. It never skips a prediction: the attempt always comes first.
 - **harder** or **easier**: move the next prediction's target to the next or the previous open stage.
 - **save state**: without a working directory, emit one block with the ladder, the flagged retests and the mechanism-level frontier rows, in the shapes of [`STAGES-FORMAT.md`](STAGES-FORMAT.md), [`LOG-FORMAT.md`](LOG-FORMAT.md) and [`FRONTIER-FORMAT.md`](FRONTIER-FORMAT.md).
 - **resume from:** followed by a saved block: restore it and start with the session-start ritual.
@@ -58,14 +59,17 @@ Done when every prediction has a result.
 
 For every failed prediction, in this order:
 
-1. A worked explanation aimed at the guilty lemma, the because that failed, shown clean for the person to read. Route and representation: [`METHOD.md`](METHOD.md), instruct section.
-2. Name the response to the counterexample, one of the four in `METHOD.md`, as the first thing said about the prediction itself.
-3. Genesis as debrief: two or three sentences on the obstacle that forced the real design and what the naive design ran into.
-4. One conceptualize prompt on the person's own prediction: "what is this an instance of".
-5. Promote the guilty prerequisite to mechanism level in the frontier, recording the prediction id ([`FRONTIER-FORMAT.md`](FRONTIER-FORMAT.md)).
-6. When the mechanism is spatial, sequential or structural, draw it ([`skills/show-me/SKILL.md`](../show-me/SKILL.md)).
+1. Hold back. The first reply on a miss gives no answer: it asks one narrower question that points at the run's evidence (the late timestamp, the stuck goroutine in the dump) and ends the message. At most two such questions; explain when the person names the guilty lemma or the second question fails. Record the outcome in the result cell.
+2. A worked explanation aimed at the guilty lemma, the because that failed, shown clean for the person to read. Route and representation: [`METHOD.md`](METHOD.md), instruct section.
+3. Name the response to the counterexample, one of the four in `METHOD.md`, as the first thing said about the prediction itself.
+4. Genesis as debrief: two or three sentences on the obstacle that forced the real design and what the naive design ran into.
+5. One conceptualize prompt on the person's own prediction: "what is this an instance of".
+6. Promote the guilty prerequisite to mechanism level in the frontier, recording the prediction id ([`FRONTIER-FORMAT.md`](FRONTIER-FORMAT.md)).
+7. When the mechanism is spatial, sequential or structural, draw it ([`skills/show-me/SKILL.md`](../show-me/SKILL.md)).
 
-Done when every miss has a worked explanation, a named response and a frontier update.
+Challenge a confident pass: now and then, on a pass at confidence 4 or 5, give one specific, plausible counterargument (a competing mechanism or an edge case, never a bare "are you sure?") and ask which holds. End the message on the ask. Then say plainly whether the original answer stood. A right answer flipped under the challenge is logged as a miss with the retest flag, and its guilty lemma is the because that did not hold.
+
+Done when every miss has a hold-back outcome, a worked explanation, a named response and a frontier update.
 
 ## Step 4: Orient (full mode)
 

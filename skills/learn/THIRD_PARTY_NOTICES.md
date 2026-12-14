@@ -1,11 +1,11 @@
 # Third-Party Notices
 
-The turn rule (a reply that asks ends on the ask), the named controls, and
-placement from the first contact adapt ideas from
+The turn rule (a reply that asks ends on the ask), the named controls,
+placement from the first contact, the hold-back on a miss, the challenge on
+a confident pass, and unannounced mid-session recall adapt ideas from
 [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor)
-in Jane Street's `agent_skills`. The wording is new; the method stays
-learn's own: socratic-tutor's withholding of answers and unannounced
-interleaving are recorded as rejected in `METHOD.md`.
+in Jane Street's `agent_skills`. The wording is new, and each idea is cut
+down to fit learn's loop; `METHOD.md` records how and why.
 
 ## Jane Street Group, LLC: MIT License
 

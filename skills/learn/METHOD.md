@@ -25,7 +25,8 @@ The moves behind the steps in [`SKILL.md`](SKILL.md), each with why it is there.
 
   The first and third are the tempting ones; naming makes the choice visible. `judgment`, with support from case comparison (Alfieri, Nokes-Malach & Schunn 2013).
 - **Genesis as debrief.** After the instruction, two or three sentences: the problem situation, the naive attempt, the obstacle it hit, the move it forced. It follows the worked example because history after instruction beats history as an opener. `finding` (van Gulik-Gulikers 2005; Glaubitz 2010).
-- **Rejected: withholding the answer.** Socratic tutoring answers a miss with narrower questions and explains only after several failures. Those questions scaffold the attempt, which adds nothing; the gain is in the instruction after it. Explain on the first miss. `finding`: productive failure (Sinha & Kapur 2021).
+- **Hold back, briefly.** On a miss, up to two narrower questions that point at the run's evidence come before the explanation. This is chosen against the finding: scaffolding the attempt adds nothing (Sinha & Kapur 2021), so the cost is time, not learning. It is kept because it stops the person from skipping the attempt. Two questions cap the cost, and the worked explanation always follows, since that is where the gain is. `judgment`.
+- **Challenge a confident pass.** A specific counterargument against a right answer at confidence 4 or 5 tests whether its because holds, not only its claim. The risk is training the person to change a right answer under pressure, so the counter must be a real competing mechanism, the verdict comes plainly after, and a flip is logged as a miss. `judgment`, with indirect support from self-explanation (Bisra et al. 2018); no direct evidence is known for this move.
 
 ## Orient
 
@@ -33,10 +34,11 @@ The moves behind the steps in [`SKILL.md`](SKILL.md), each with why it is there.
 - **Interface before mechanism.** A term stays at one sentence until a failed prediction names it; rules in [`FRONTIER-FORMAT.md`](FRONTIER-FORMAT.md). Introduce a term through the running case at first use and keep one name for it. The person using a term is weak evidence that they hold it. `judgment`, with elaborative interrogation weaker at low prior knowledge (Dunlosky et al. 2013).
 - **Analogy pairs.** Two analogies, compared with each other, each with its break point written down. Map the roles and relationships, say how the mapping explains the real case, then say where it stops. Prefer a familiar situation that needs no second unfamiliar subject; a coherent analogy is a bridge, and the evidence lives in the subject itself. `finding`: analogical encoding (Alfieri, Nokes-Malach & Schunn 2013).
 - **Inversion.** Flip one design choice, derive what breaks, and read the rationale off the breakage. Run it once the alternatives lens is reached. `judgment`.
-- **Interleave confusables only.** Mix practice only across pairs inside the topic that get confused with each other; everything else stays blocked. Unannounced in-session retests of unrelated subtopics stay out: they give no discrimination to learn, and a gap of minutes is not spacing, which the return schedule supplies. `finding`: interleaving moderators (Brunmair & Richter 2019).
+- **Interleave confusables only.** Mix practice only across pairs inside the topic that get confused with each other; everything else stays blocked. `finding`: interleaving moderators (Brunmair & Richter 2019).
 
 ## Return
 
+- **Quick recall mid-session.** Unannounced recall of an earlier stage or another topic is retrieval practice, which beats restudy. It is not interleaving, since unrelated items give no discrimination to learn, and a gap of minutes is not spacing, so a hit never makes a stage retained. `finding`: testing effect (Rowland 2014; Yang et al. 2021).
 - **Uniform spacing.** Retests on a fixed gap, such as two days then a week; expanding schedules add nothing. `finding` (Latimier, Peyre & Ramus 2021; Cepeda et al. 2006).
 - **Flagged misses first.** The first act on return is the retests flagged at confidence 4 or 5, since those are the errors that come back. `finding`: hypercorrection decay (Butler et al. 2011).
 - **Successive relearning, narrowly.** Three correct recalls, then three spaced sessions, for vocabulary and interface sentences only. `finding`, small evidence base (Rawson & Dunlosky 2011 and later).
@@ -69,4 +71,4 @@ Numbers were verified against the sources during the design session on 2026-10-1
 | If-then plan | d 0.65 (94 tests); 0.27 to 0.66 across 642 tests; needs a strong goal intention | Gollwitzer & Sheeran 2006; 2024 update |
 | Successive relearning | Three spaced recalls beat three massed; criterion three then three sessions; small evidence base, declarative materials | Rawson & Dunlosky 2011 and later |
 
-Judgment only, kept and tagged: the six lenses and their tiering, the depth budget, the forced naming of the response, the stage states, the genetic tiebreaker, the artifact sized to a burst, the two header metrics.
+Judgment only, kept and tagged: the hold-back (chosen against the productive failure finding), the challenge on a confident pass, the six lenses and their tiering, the depth budget, the forced naming of the response, the stage states, the genetic tiebreaker, the artifact sized to a burst, the two header metrics.
