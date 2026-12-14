@@ -1,0 +1,5 @@
+interface:
+  display_name: "Drill"
+  short_description: "Focused mode of learn"
+policy:
+  allow_implicit_invocation: false

@@ -115,6 +115,13 @@ Check test effectiveness against the requirements, not just agreement with the
 implementation. For a bug fix, identify an assertion that distinguishes the
 broken behavior from the fix; inspect relevant error and boundary paths. Report
 whether regression sensitivity was demonstrated or only inferred from reading.
+
+Independently look for a plausible defect that violates a requirement while
+the tests still pass. Trace the trigger through the affected code to the
+observable outcome. If you find such a gap, explain which assertions would
+still pass, the consequence, and the smallest test or assertion that would
+catch the defect.
+
 Match verification to the claim: performance claims need representative baseline
 and candidate measurements; visible UI behavior may need browser interaction or
 screenshots. Unit tests alone do not establish either. Disclose unavailable

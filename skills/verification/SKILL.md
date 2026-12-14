@@ -30,7 +30,17 @@ For each surface the change touches, read the matching file in
 1. **Acceptance.** Before running anything, list the checks this change must
    pass. Take them from the project config and the project's risk policy. A bug
    fix needs a test that goes **red** on the pre-change revision and green
-   after. Done when every changed behavior maps to at least one named check.
+   after. Map every changed behavior to at least one named check.
+
+   For each critical requirement, identify the trigger, expected observable
+   outcome, and any prohibited outcomes. Exercise the production code path
+   across the relevant boundaries in an isolated environment. Assert the
+   outcomes and name a plausible defect that the check should detect.
+
+   For high-risk changes, demonstrate detection in an isolated copy. Start
+   with a passing run, introduce the defect, and confirm the intended assertion
+   fails. Reuse a red/green run that already demonstrates this. If blocked,
+   report the gap. An unrelated failure does not demonstrate detection.
 2. **Inner loop.** Run the fast command on the changed scope while you work.
    When the same failure survives 3 fix attempts, stop. Report the failure with
    its evidence, and keep the check unchanged.

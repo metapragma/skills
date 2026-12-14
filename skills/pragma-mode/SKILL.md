@@ -52,6 +52,10 @@ reply covers each item its **Reply** line names.
 
 ## House rules
 
+- Before replacing an implementation in a rewrite, version migration, architectural
+  refactor, or ownership transfer, apply [preflight](../preflight/SKILL.md) as part
+  of the playbook's planning step. Reuse any project parity review that covers it.
+  Skip mechanical edits that preserve behavior by construction.
 - **Scope and authorization.** The user's request sets the scope. Edits inside
   that scope proceed. Commits, pushes, pull requests, tracker writes, messages,
   deployments, and any irreversible action wait for the user's explicit

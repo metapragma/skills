@@ -24,9 +24,11 @@ and verify the result.
    - **Shared mutable state.** Split it first, per
      [separate-before-serializing-shared-state](../principles/separate-before-serializing-shared-state.md).
    - **Smallest safe decomposition.** When one worker is best, say why.
-6. Build it with [implement](../../implement/SKILL.md), which runs tdd and
-   code-review. Delegated edits follow the Delegation rules of
-   [pragma-mode](../SKILL.md).
+6. Build it with [tdd](../../tdd/SKILL.md) at the agreed seams. Run the type
+   check and single test files as you go, and the full suite once at the end.
+   Then run [code-review](../../code-review/SKILL.md) on the complete working
+   candidate against the spec, and fix what it finds. Delegated edits follow
+   the Delegation rules of [pragma-mode](../SKILL.md).
 7. Run [verification](../../verification/SKILL.md) on every surface the change
    touches.
 8. With the user's go-ahead, run [Committing](committing.md).

@@ -58,6 +58,8 @@ or when the work fits none of the playbooks.
 - **`/benchmark-checklist`**: vet a measured number before reporting it.
 - **`/blast-radius`**: find what a change breaks beyond its diff, and prove
   the fact it is safe because of.
+- **`/preflight`**: review behavioral parity before a rewrite, migration,
+  architectural refactor, or ownership transfer replaces an implementation.
 - **`/handoff`**: a resumable summary for another session, directory, or
   person.
 
@@ -94,11 +96,15 @@ or when the work fits none of the playbooks.
 - **`/learn`**: contact-first learning of an area or one confusion, with
   gated progress.
 - **`/teach`**: a multi-session retention workspace.
+- **`/theory-of-mind`**: make an output self-contained for the reader or
+  model that consumes it next.
 
 **Other standalone skills**
 
 - **`/research`**: a background investigation against primary sources that
   leaves a cited Markdown file.
+- **`/research-depth`**: push one idea past the edge of what is known
+  instead of surveying many.
 - **`/sharpen`**: make a task deeper, not bigger, then rewrite the prompt.
 - **`/reframe`**: learn the expert words for what you are building, then
   rewrite your description with them.

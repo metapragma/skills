@@ -1,0 +1,3 @@
+interface:
+  display_name: "Theory of Mind"
+  short_description: "Build each output for its next consumer"

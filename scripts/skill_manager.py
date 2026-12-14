@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 LOCKFILE = ROOT / "skill-sources.json"
 CACHE = ROOT / ".cache" / "skill-sources"
+CLAUDE_SKILLS = Path.home() / ".claude" / "skills"
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Skills stay portable across harnesses: no Cursor paths, task-tool
 # parameters, or pinned model names.
@@ -243,7 +244,13 @@ def update_status(name: str, record: dict, offline: bool) -> tuple[Path, str, bo
     cache = ensure_cache(record["repository"], offline)
     latest = git_value(cache, f"refs/heads/{record['ref']}")
     old_tree = git_value(cache, f"{record['commit']}:{record['path']}")
-    new_tree = git_value(cache, f"{latest}:{record['path']}")
+    try:
+        new_tree = git_value(cache, f"{latest}:{record['path']}")
+    except SkillError:
+        raise SkillError(
+            f"upstream {record['ref']} at {latest[:12]} no longer has {record['path']};"
+            " it moved or was removed"
+        ) from None
     return cache, latest, old_tree != new_tree
 
 
@@ -256,7 +263,12 @@ def command_check_updates(args: argparse.Namespace) -> None:
             print("\n".join(errors), file=sys.stderr)
             updates += 1
             continue
-        _, latest, changed = update_status(name, record, args.offline)
+        try:
+            _, latest, changed = update_status(name, record, args.offline)
+        except SkillError as error:
+            print(f"{name}: {error}", file=sys.stderr)
+            updates += 1
+            continue
         if changed:
             updates += 1
             suffix = "manual merge required" if record["mode"] == "forked" else "update available"
@@ -314,10 +326,48 @@ def command_update(args: argparse.Namespace) -> None:
     print(f"Updated {args.name} to {latest[:12]}")
 
 
+def skill_directories() -> dict[str, Path]:
+    return {path.name: path for path in SKILLS.iterdir() if path.is_dir()}
+
+
+def claude_link_errors(directories: dict[str, Path]) -> list[str]:
+    """Claude Code must read the same files as the repo, with no copies."""
+    errors = []
+    installed = (
+        {path.name: path for path in CLAUDE_SKILLS.iterdir() if path.name != ".DS_Store"}
+        if CLAUDE_SKILLS.is_dir()
+        else {}
+    )
+    for name, path in sorted(directories.items()):
+        link = installed.pop(name, None)
+        if link is None or not link.is_symlink() or link.resolve() != path.resolve():
+            errors.append(f"{CLAUDE_SKILLS / name} must be a symlink to {path}")
+    errors.extend(f"{path} has no skill in this repo" for _, path in sorted(installed.items()))
+    if errors:
+        errors.append("Run scripts/skill_manager.py link, and move stray entries away.")
+    return errors
+
+
+def command_link(args: argparse.Namespace) -> None:
+    CLAUDE_SKILLS.mkdir(parents=True, exist_ok=True)
+    created = 0
+    for name, path in sorted(skill_directories().items()):
+        link = CLAUDE_SKILLS / name
+        if link.is_symlink() and link.resolve() == path.resolve():
+            continue
+        if link.is_symlink():
+            link.unlink()
+        elif link.exists():
+            raise SkillError(f"{link} is a copy, not a link; move it away first")
+        link.symlink_to(path.resolve())
+        created += 1
+    print(f"Linked {created} skills into {CLAUDE_SKILLS}.")
+
+
 def command_check(args: argparse.Namespace) -> None:
     data = load_lockfile()
     errors = []
-    directories = {path.name: path for path in SKILLS.iterdir() if path.is_dir()}
+    directories = skill_directories()
     for name, path in sorted(directories.items()):
         if not NAME_PATTERN.fullmatch(name):
             errors.append(f"{name}: directory name is not kebab-case")
@@ -342,6 +392,7 @@ def command_check(args: argparse.Namespace) -> None:
     expected = SKILLS.resolve()
     if not install.is_symlink() or install.resolve() != expected:
         errors.append(f"{install} must be a symlink to {expected}")
+    errors.extend(claude_link_errors(directories))
     if errors:
         raise SkillError("\n".join(errors))
     print(f"Validated {len(directories)} skills ({len(data['skills'])} imported).")
@@ -373,6 +424,9 @@ def parser() -> argparse.ArgumentParser:
     check_parser.add_argument("--sources", action="store_true")
     check_parser.add_argument("--offline", action="store_true")
     check_parser.set_defaults(handler=command_check)
+
+    link_parser = commands.add_parser("link")
+    link_parser.set_defaults(handler=command_link)
     return result
 
 

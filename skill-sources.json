@@ -34,6 +34,8 @@
     "wizard": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/engineering/wizard", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "tracked" },
     "writing-for-agents": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/productivity/writing-for-agents", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "tracked" },
     "sharpen": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/sharpen", "ref": "main", "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab", "mode": "forked" },
-    "reframe": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/reframe", "ref": "main", "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab", "mode": "forked" }
+    "reframe": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/reframe", "ref": "main", "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab", "mode": "forked" },
+    "theory-of-mind": { "repository": "https://github.com/vtrivedy/skills.git", "path": "skills/theory-of-mind", "ref": "main", "commit": "0bfbf8cbc5f4f3d91c00c9a6d037879c20c8265b", "mode": "forked" },
+    "research-depth": { "repository": "https://github.com/vtrivedy/skills.git", "path": "skills/research-depth", "ref": "main", "commit": "0bfbf8cbc5f4f3d91c00c9a6d037879c20c8265b", "mode": "forked" }
   }
 }

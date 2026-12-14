@@ -7,9 +7,8 @@ to Feature or Bug fix. Large, cross-cutting restructuring uses
 [No playbook fits](../SKILL.md#no-playbook-fits).
 
 1. Learn the contract with [how](../../how/SKILL.md), then pin the behavior
-   before any structure moves, following the Behavior-Preserving Changes
-   section of [implement](../../implement/SKILL.md). Type checks and lint are
-   not a pin.
+   before any structure moves, following [Pin the behavior](#pin-the-behavior)
+   below. Type checks and lint are not a pin.
 2. Name the structure the code is missing, per
    [model-the-domain](../principles/model-the-domain.md). Boring code stays
    when its shape is already clear and local. The reshape must delete branches
@@ -34,6 +33,32 @@ to Feature or Bug fix. Large, cross-cutting restructuring uses
    revert it.
 8. Run [code-review](../../code-review/SKILL.md). With the user's go-ahead, run
    [Committing](committing.md): the subtraction first, then the reshape.
+
+#### Pin the behavior
+
+Identify the affected public behavior before moving structure: outputs, errors,
+compatibility, and relevant side effects or ordering. State the structural
+improvement being sought.
+
+Run relevant existing checks on the pre-change candidate and preserve the results
+with its revision and relevant dirty-content identity. For meaningful coverage
+gaps, capture representative behavior with a characterization test, snapshot,
+or old-versus-new comparison using the project's tools. Agree new test boundaries
+as [tdd](../../tdd/SKILL.md) requires. Choose cases that could expose the change,
+not a mandatory harness for every rename. If a baseline cannot run, explain the
+gap before claiming equivalence.
+
+A characterization records existing behavior, which may include bugs. Compare
+it with the intended contract and keep discrepancies visible. Freeze relevant
+inputs and control nondeterminism so differences mean something; document any
+normalization that could hide a meaningful change.
+
+Preserve meaningful assertions; do not update expected results just because the
+new code differs. For wider changes, replay the baseline against the final
+candidate or compare old and new behavior under equivalent conditions. Account
+for changed callers and discovery paths without assuming compatibility
+obligations vanished. Report exercised cases, observed differences, and untested
+paths; matching samples are evidence, not proof of every possible behavior.
 
 **Reply:** the structure that changed, the pin you held it against, the
 equivalence evidence, the reader-load change, and what shipped versus what you
