@@ -22,6 +22,13 @@ SKILLS = ROOT / "skills"
 LOCKFILE = ROOT / "skill-sources.json"
 CACHE = ROOT / ".cache" / "skill-sources"
 CLAUDE_SKILLS = Path.home() / ".claude" / "skills"
+ROUTER = SKILLS / "setup-info" / "SKILL.md"
+WIRING_MAP = ROOT / "docs" / "wiring-map.html"
+HUB = SKILLS / "pragma-mode"
+# Map node prefix -> hub folder whose files those nodes stand for.
+HUB_NODES = {"pb:": "playbooks", "principle-": "principles", "ref:": "references"}
+# The router itself, and the stub that redirects to learn.
+UNROUTED = {"setup-info", "drill"}
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Skills stay portable across harnesses: no Cursor paths, task-tool
 # parameters, or pinned model names.
@@ -185,15 +192,16 @@ def validate_record(name: str, record: object) -> list[str]:
     return errors
 
 
-def frontmatter_name(skill_file: Path) -> str | None:
-    text = skill_file.read_text(errors="replace")
+def frontmatter_field(skill_file: Path, field: str) -> str | None:
+    """Return a one-line frontmatter value, without its quotes."""
+    text = skill_file.read_text(errors="replace") if skill_file.is_file() else ""
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---", 4)
     if end == -1:
         return None
-    match = re.search(r"^name:\s*['\"]?([^'\"\s]+)", text[4:end], re.MULTILINE)
-    return match.group(1) if match else None
+    match = re.search(rf"^{field}:[ \t]*(['\"]?)(.*?)\1[ \t]*$", text[4:end], re.MULTILINE)
+    return match.group(2) if match else None
 
 
 def coupling_errors(skill: Path) -> list[str]:
@@ -364,6 +372,69 @@ def command_link(args: argparse.Namespace) -> None:
     print(f"Linked {created} skills into {CLAUDE_SKILLS}.")
 
 
+def router_errors(directories: dict[str, Path]) -> list[str]:
+    """A person finds skills through the router, so it names each of them."""
+    if not ROUTER.is_file():
+        return []
+    router = ROUTER.relative_to(ROOT)
+    named = set(re.findall(r"`/([a-z0-9-]+)", ROUTER.read_text()))
+    return [
+        *(f"{name}: {router} does not name /{name}" for name in sorted(directories.keys() - UNROUTED - named)),
+        *(f"/{name}: {router} names a skill that does not exist" for name in sorted(named - directories.keys())),
+    ]
+
+
+def wiring_map_errors(directories: dict[str, Path]) -> list[str]:
+    """The map draws hand-kept data, so that data must agree with the files."""
+    wiring_map = WIRING_MAP.relative_to(ROOT)
+    text = WIRING_MAP.read_text() if WIRING_MAP.is_file() else ""
+    data = re.search(r"^const DATA = (\{.*\});$", text, re.MULTILINE)
+    layout = re.search(r"^const COLUMNS = \[\n(.*?)^\];$", text, re.MULTILINE | re.DOTALL)
+    if not data or not layout:
+        return [f"{wiring_map}: no DATA line or COLUMNS block found"]
+    try:
+        graph = json.loads(data.group(1))
+    except json.JSONDecodeError as error:
+        return [f"{wiring_map}: DATA is not valid JSON: {error}"]
+    nodes, edges = graph.get("nodes", {}), graph.get("edges", {})
+    known = set(nodes)
+    described = {name: frontmatter_field(path / "SKILL.md", "description") for name, path in directories.items()}
+    files = set(described) | {
+        prefix + item.stem for prefix, folder in HUB_NODES.items() for item in (HUB / folder).glob("*.md")
+    }
+    # The layout lists a principle without its prefix.
+    placed = set(re.findall(r"'([a-z0-9:-]+)'", layout.group(1)))
+    wired = set(edges) | {target for targets in edges.values() for target in targets}
+    errors = [
+        *(f"no node for {node}" for node in sorted(files - known)),
+        *(f"node {node} has no file" for node in sorted(known - files)),
+        *(
+            f"node {node} is not placed in COLUMNS"
+            for node in sorted(known)
+            if node not in placed and node.removeprefix("principle-") not in placed
+        ),
+        *(
+            f"text of {name} differs from its description"
+            for name, text in sorted(described.items())
+            if name in known and nodes[name] != text
+        ),
+        *(f"wire end {node} has no node" for node in sorted(wired - known)),
+    ]
+    return [f"{wiring_map}: {error}" for error in errors]
+
+
+def checkout_errors() -> list[str]:
+    """Both tools read this checkout, so it must hold every commit of origin's default branch."""
+    try:
+        behind = run("git", "rev-list", "--count", "HEAD..origin/HEAD", cwd=ROOT)
+    except (SkillError, OSError):
+        return []  # Not a git checkout, or no origin to compare with.
+    if behind == "0":
+        return []
+    commits = "1 commit" if behind == "1" else f"{behind} commits"
+    return [f"this checkout lacks {commits} from origin's default branch, as of the last fetch; rebase or merge"]
+
+
 def command_check(args: argparse.Namespace) -> None:
     data = load_lockfile()
     errors = []
@@ -375,7 +446,7 @@ def command_check(args: argparse.Namespace) -> None:
         if not skill_file.is_file():
             errors.append(f"{name}: missing SKILL.md")
             continue
-        declared_name = frontmatter_name(skill_file)
+        declared_name = frontmatter_field(skill_file, "name")
         if declared_name != name:
             errors.append(f"{name}: frontmatter name is {declared_name!r}")
         errors.extend(coupling_errors(path))
@@ -393,6 +464,9 @@ def command_check(args: argparse.Namespace) -> None:
     if not install.is_symlink() or install.resolve() != expected:
         errors.append(f"{install} must be a symlink to {expected}")
     errors.extend(claude_link_errors(directories))
+    errors.extend(router_errors(directories))
+    errors.extend(wiring_map_errors(directories))
+    errors.extend(checkout_errors())
     if errors:
         raise SkillError("\n".join(errors))
     print(f"Validated {len(directories)} skills ({len(data['skills'])} imported).")
