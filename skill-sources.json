@@ -8,7 +8,7 @@
     "how": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/how", "ref": "main", "commit": "d73344bee8cf22e53b9d5f4cf5749d38ba38c174", "mode": "forked" },
     "why": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/why", "ref": "main", "commit": "e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a", "mode": "forked" },
     "technical-writing": { "repository": "https://github.com/cursor/plugins.git", "path": "pstack/skills/technical-writing", "ref": "main", "commit": "e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a", "mode": "forked" },
-    "retro": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/in-progress/retro", "ref": "main", "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7", "mode": "forked" },
+    "retro": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/engineering/retro", "ref": "main", "commit": "a7d038f6bf7f01b516408e95e2fb56e0b338fa6f", "mode": "forked" },
     "skill-doctor": { "repository": "https://github.com/warpdotdev/common-skills.git", "path": ".agents/skills/skill-doctor", "ref": "main", "commit": "2a03b403b4f8d42cb54b8953697737193b2e8306", "mode": "forked" },
     "api-and-interface-design": { "repository": "https://github.com/addyosmani/agent-skills.git", "path": "skills/api-and-interface-design", "ref": "main", "commit": "2686b620fc1fed2e8f60c704839c766b8594c6b6", "mode": "forked" },
     "setup-info": { "repository": "https://github.com/mattpocock/skills.git", "path": "skills/engineering/ask-matt", "ref": "main", "commit": "8b78b531ab965735c5dc74f6f7a219e1e37326df", "mode": "forked" },

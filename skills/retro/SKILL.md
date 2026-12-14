@@ -4,7 +4,7 @@ description: "Review a coding session and recommend evidence-backed improvements
 disable-model-invocation: true
 license: MIT
 metadata:
-  source: "https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/in-progress/retro"
+  source: "https://github.com/mattpocock/skills/tree/a7d038f6bf7f01b516408e95e2fb56e0b338fa6f/skills/engineering/retro"
 ---
 
 # Retrospective
