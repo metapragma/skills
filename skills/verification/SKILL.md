@@ -17,7 +17,11 @@ every gap visibly.
 Read `docs/agents/verification.md` in the target repository. It is the
 **project config**: surfaces, commands, identities, journeys, and gotchas.
 
-- **No config:** run setup. Read [references/setup.md](references/setup.md).
+- **No config:** follow use mode with the checks the repository already has:
+  its test, lint, type, and build commands, taken from the README, the task
+  runner, and CI. Say in the report that no project config exists. Run setup
+  only when the user asks for it. Then read
+  [references/setup.md](references/setup.md).
 - **Audit:** use this mode when the user asks for one, or when a command or
   recipe misled this run. Read [references/audit.md](references/audit.md).
 - **Otherwise:** follow use mode below.

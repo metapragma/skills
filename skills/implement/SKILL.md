@@ -10,7 +10,7 @@ Identify which behavior should change and which must stay intact. Use the
 supplied requirements and relevant project contracts; ask about material gaps
 instead of inventing acceptance criteria.
 
-Use /tdd where possible, at pre-agreed seams.
+Use /tdd where possible, at stated seams.
 
 ## Behavior-Preserving Changes
 

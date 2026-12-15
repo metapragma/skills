@@ -48,7 +48,7 @@ or when the work fits none of the playbooks.
   already agent-ready; don't triage them.
 - **`/implement`**: build from a spec or tickets; it drives `/tdd` and
   `/code-review`.
-- **`/tdd`**: red, green, refactor at agreed seams.
+- **`/tdd`**: red, green, refactor at stated seams.
 - **`/code-review`**: review a branch, commit, staged candidate, or working
   changes. Read-only unless fixes are requested.
 - **`/verification`**: prove a change with the project's real checks, or set

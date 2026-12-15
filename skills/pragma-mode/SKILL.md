@@ -1,6 +1,7 @@
 ---
 name: pragma-mode
 description: Select and run a playbook for substantial engineering work such as feature implementation, multi-step debugging, refactoring, and migrations. Skip simple questions, exploratory discussion, and mechanical edits unless explicitly invoked.
+disable-model-invocation: true
 license: MIT
 metadata:
   source: "https://github.com/cursor/plugins/tree/d73344bee8cf22e53b9d5f4cf5749d38ba38c174/pstack/skills/poteto-mode"
